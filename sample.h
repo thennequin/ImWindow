@@ -919,7 +919,7 @@ void InitSample()
 	oMgr.Dock(pWindow2, E_DOCK_ORIENTATION_LEFT);
 	oMgr.DockWith(pWindowPlaceholder, pWindow2, E_DOCK_ORIENTATION_BOTTOM);
 	oMgr.DockWith(pWindow3, pWindow2, E_DOCK_ORIENTATION_TOP);
-	oMgr.DockWith(pWindow4, pWindow3, E_DOCK_ORIENTATION_CENTER);
+	oMgr.DockWith(pWindow4, pWindow3, E_DOCK_ORIENTATION_CENTER, 0.5, false);
 	oMgr.DockWith(pWindow5, pWindow1, E_DOCK_ORIENTATION_BOTTOM, 0.7f);
 
 	//oMgr.Dock(pNodeWindow, E_DOCK_ORIENTATION_LEFT);
