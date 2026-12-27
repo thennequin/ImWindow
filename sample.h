@@ -701,6 +701,21 @@ public:
 	}
 };
 
+class MyLeftToolBar : public ImwToolBar
+{
+public:
+	MyLeftToolBar()
+		: ImwToolBar(0, true, E_TOOLBAR_SIDE_LEFT)
+	{}
+
+	virtual void OnToolBar()
+	{
+		ImGui::Button("1");
+		ImGui::Button("2");
+		ImGui::Button("3");
+	}
+};
+
 class MyMenu : public ImwMenu
 {
 public:
@@ -914,6 +929,7 @@ void InitSample()
 	new MyMenu();
 	new MyStatusBar();
 	new MyToolBar();
+	new MyLeftToolBar();
 
 	oMgr.Dock(pWindow1);
 	oMgr.Dock(pWindow2, E_DOCK_ORIENTATION_LEFT);

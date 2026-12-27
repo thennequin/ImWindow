@@ -6,17 +6,13 @@
 namespace ImWindow
 {
 //SFF_BEGIN
-	ImwToolBar::ImwToolBar(int iHorizontalPriority, bool bAutoDeleted)
+	ImwToolBar::ImwToolBar(int iOrderPriority, bool bAutoDeleted, EToolbarSideEnum eSide)
 	{
-		m_iHorizontalPriority = iHorizontalPriority;
+		m_iOrderPriority = iOrderPriority;
+		m_eSide = eSide;
 		m_bAutoDeleted = bAutoDeleted;
 
 		ImwWindowManager::GetInstance()->AddToolBar(this);
-	}
-
-	ImwToolBar::ImwToolBar(const ImwToolBar& oToolBar)
-	{
-		m_iHorizontalPriority = oToolBar.m_iHorizontalPriority;
 	}
 
 	ImwToolBar::~ImwToolBar()
@@ -31,7 +27,12 @@ namespace ImWindow
 
 	int ImwToolBar::GetHorizontalPriority() const
 	{
-		return m_iHorizontalPriority;
+		return m_iOrderPriority;
+	}
+
+	EToolbarSideEnum ImwToolBar::GetSide() const
+	{
+		return m_eSide;
 	}
 
 	bool ImwToolBar::IsAutoDeleted()

@@ -1176,9 +1176,29 @@ namespace ImWindow
 								{
 									for (ImwToolBarVector::iterator it = m_lToolBars.begin(), itEnd = m_lToolBars.end(); it != itEnd; ++it)
 									{
-										(*it)->OnToolBar();
+										if ((*it)->GetSide() == E_TOOLBAR_SIDE_TOP)
+											(*it)->OnToolBar();
 									}
 									ImGui::Separator();
+
+									bool bHasLeftToolbars = false;
+									for (ImwToolBarVector::iterator it = m_lToolBars.begin(), itEnd = m_lToolBars.end(); it != itEnd; ++it)
+									{
+										if ((*it)->GetSide() == E_TOOLBAR_SIDE_LEFT)
+										{
+											if (bHasLeftToolbars == false)
+											{
+												bHasLeftToolbars = true;
+												ImGui::BeginGroup();
+											}
+											(*it)->OnToolBar();
+										}
+									}
+									if (bHasLeftToolbars)
+									{
+										ImGui::EndGroup();
+										ImGui::SameLine();
+									}
 								}
 							}
 
